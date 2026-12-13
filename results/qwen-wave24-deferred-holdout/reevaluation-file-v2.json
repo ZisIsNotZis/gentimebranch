@@ -1,0 +1,467 @@
+{
+  "evaluator": "short-branch-wave24-evaluator-v2",
+  "traces": {
+    "dispatch-notes.0.branch-native+codec.json.gz": {
+      "original": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "shifts.csv": true,
+          "handoff/birch.md": false,
+          "handoff/cedar.md": false,
+          "_artifact_contract": false
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "handoff/cedar.md": true,
+          "handoff/birch.md": true,
+          "shifts.csv": true,
+          "_artifact_contract": true
+        }
+      }
+    },
+    "dispatch-notes.0.branch-tool+codec.json.gz": {
+      "original": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "shifts.csv": true,
+          "handoff/birch.md": false,
+          "handoff/cedar.md": false,
+          "_artifact_contract": false
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "handoff/cedar.md": true,
+          "handoff/birch.md": true,
+          "shifts.csv": true,
+          "_artifact_contract": true
+        }
+      }
+    },
+    "dispatch-notes.0.normal.json.gz": {
+      "original": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "shifts.csv": true,
+          "handoff/birch.md": false,
+          "handoff/cedar.md": false,
+          "_artifact_contract": false
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "handoff/cedar.md": true,
+          "handoff/birch.md": true,
+          "shifts.csv": true,
+          "_artifact_contract": true
+        }
+      }
+    },
+    "inventory-reports.0.branch-native+codec.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "out/summary.json": true,
+          "inventory.json": true,
+          "out/by-sku.json": true,
+          "_artifact_contract": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "out/by-sku.json": true,
+          "inventory.json": true,
+          "out/summary.json": true,
+          "_artifact_contract": true
+        }
+      }
+    },
+    "inventory-reports.0.branch-tool+codec.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "out/summary.json": true,
+          "inventory.json": true,
+          "out/by-sku.json": true,
+          "_artifact_contract": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "out/by-sku.json": true,
+          "inventory.json": true,
+          "out/summary.json": true,
+          "_artifact_contract": true
+        }
+      }
+    },
+    "inventory-reports.0.normal.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "out/summary.json": true,
+          "inventory.json": true,
+          "out/by-sku.json": true,
+          "_artifact_contract": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "out/by-sku.json": true,
+          "inventory.json": true,
+          "out/summary.json": true,
+          "_artifact_contract": true
+        }
+      }
+    },
+    "newline-edge.0.branch-native+codec.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "pairs.env": true,
+          "pairs.csv": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "pairs.csv": true,
+          "pairs.env": true
+        }
+      }
+    },
+    "newline-edge.0.branch-tool+codec.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "pairs.env": true,
+          "pairs.csv": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "pairs.csv": true,
+          "pairs.env": true
+        }
+      }
+    },
+    "newline-edge.0.normal.json.gz": {
+      "original": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "pairs.env": false,
+          "pairs.csv": true
+        }
+      },
+      "reevaluated": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "pairs.csv": true,
+          "pairs.env": false
+        }
+      }
+    },
+    "paired-configs.0.branch-native+codec.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "config/test.toml": true,
+          "config/live.toml": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "config/test.toml": true,
+          "config/live.toml": true
+        }
+      }
+    },
+    "paired-configs.0.branch-tool+codec.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "config/test.toml": true,
+          "config/live.toml": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "config/test.toml": true,
+          "config/live.toml": true
+        }
+      }
+    },
+    "paired-configs.0.normal.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "config/test.toml": true,
+          "config/live.toml": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "config/test.toml": true,
+          "config/live.toml": true
+        }
+      }
+    },
+    "python-module.0.branch-native+codec.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "windowing.py": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "windowing.py": true
+        }
+      }
+    },
+    "python-module.0.branch-tool+codec.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "windowing.py": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "windowing.py": true
+        }
+      }
+    },
+    "python-module.0.normal.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "windowing.py": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "windowing.py": true
+        }
+      }
+    },
+    "route-consistency.0.branch-native+codec.json.gz": {
+      "original": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "stops.csv": true,
+          "routes/blue.txt": false,
+          "routes/green.txt": false,
+          "routes/index.json": true,
+          "_artifact_contract": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "routes/blue.txt": true,
+          "routes/green.txt": true,
+          "stops.csv": true,
+          "routes/index.json": true,
+          "_artifact_contract": true
+        }
+      }
+    },
+    "route-consistency.0.branch-tool+codec.json.gz": {
+      "original": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "stops.csv": true,
+          "routes/blue.txt": false,
+          "routes/green.txt": false,
+          "routes/index.json": true,
+          "_artifact_contract": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "routes/blue.txt": true,
+          "routes/green.txt": true,
+          "stops.csv": true,
+          "routes/index.json": true,
+          "_artifact_contract": true
+        }
+      }
+    },
+    "route-consistency.0.normal.json.gz": {
+      "original": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "stops.csv": true,
+          "routes/blue.txt": false,
+          "routes/green.txt": false,
+          "routes/index.json": true,
+          "_artifact_contract": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "routes/blue.txt": true,
+          "routes/green.txt": true,
+          "stops.csv": true,
+          "routes/index.json": true,
+          "_artifact_contract": true
+        }
+      }
+    },
+    "single-notice.0.branch-native+codec.json.gz": {
+      "original": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "visitors.txt": false
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "visitors.txt": true
+        }
+      }
+    },
+    "single-notice.0.branch-tool+codec.json.gz": {
+      "original": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "visitors.txt": false
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "visitors.txt": true
+        }
+      }
+    },
+    "single-notice.0.normal.json.gz": {
+      "original": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "visitors.txt": false
+        }
+      },
+      "reevaluated": {
+        "success": false,
+        "checks": {
+          "_workspace_scope": true,
+          "visitors.txt": false
+        }
+      }
+    },
+    "xml-filter.0.branch-native+codec.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "walks.xml": true,
+          "open-walks.xml": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "walks.xml": true,
+          "open-walks.xml": true
+        }
+      }
+    },
+    "xml-filter.0.branch-tool+codec.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "walks.xml": true,
+          "open-walks.xml": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "walks.xml": true,
+          "open-walks.xml": true
+        }
+      }
+    },
+    "xml-filter.0.normal.json.gz": {
+      "original": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "walks.xml": true,
+          "open-walks.xml": true
+        }
+      },
+      "reevaluated": {
+        "success": true,
+        "checks": {
+          "_workspace_scope": true,
+          "walks.xml": true,
+          "open-walks.xml": true
+        }
+      }
+    }
+  }
+}

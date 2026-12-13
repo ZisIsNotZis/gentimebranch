@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生成时分支研究</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="card overview">
+    <div class="run-heading"><p class="wave">{wave}</p><span class="status">{status}</span></div>
+    <h1>生成时分支研究</h1>
+    <p class="objective">{objective}</p>
+    <div class="next"><strong>下一步</strong><p>{next}</p></div>
+    {conditions}
+    <nav aria-label="页面导航"><a href="#results">运行结果</a><a href="#evidence">研究记录</a><a href="../study/SSOT.md">研究 SSOT</a></nav>
+  </header>
+  <section id="results">
+    <h2>运行结果</h2>
+    <p class="muted">逻辑时间按每条活跃续写 200 tokens/秒计算。同题提速仅纳入本次运行中同时通过且计量完整的配对。</p>
+    {runs}
+  </section>
+  <section id="evidence"><h2>研究记录</h2><div class="notes">{notes}</div></section>
+  {versions}
+</main>
+</body>
+</html>

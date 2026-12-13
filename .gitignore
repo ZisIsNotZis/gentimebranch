@@ -1,0 +1,10 @@
+__pycache__/
+/dashboard/index.html
+/runs/
+/results/*
+!/results/qwen-wave24-deferred-holdout/
+!/results/qwen-wave25-schedule-control/
+!/results/qwen-wave30-tail-replication/
+/results/*/*
+!/results/*/summary.md
+!/results/qwen-wave24-deferred-holdout/reevaluation-file-v2.json

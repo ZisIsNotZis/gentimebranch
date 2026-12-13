@@ -1,0 +1,307 @@
+{
+  "wave": "研究结论与适用边界",
+  "status": "原生文件分支的条件性逻辑收益已复证；普通仍是默认",
+  "objective": "同一千问模型以相当质量完成短分支任务，并缩短按 200 token/s 计算的逻辑关键路径。",
+  "conditions": [
+    "Qwen4-35B-A3B，low effort",
+    "本地端点，独立记录",
+    "16K 上下文，质量按实际产物验收"
+  ],
+  "versions": [
+    {
+      "name": "源代码基线快照",
+      "version": "6a913b7"
+    },
+    {
+      "name": "历史运行",
+      "version": "qwen-local-unified",
+      "href": "../results/qwen-local-unified/summary.md"
+    },
+    {
+      "name": "Reference",
+      "version": "reference-qwen-v1"
+    },
+    {
+      "name": "Dataset / Evaluator",
+      "version": "short-branches-v1",
+      "href": "../study/short_branch_dataset.py"
+    },
+    {
+      "name": "当前确认数据集",
+      "version": "short-branch-wave15-v1",
+      "href": "../study/short_branch_wave15.py"
+    },
+    {
+      "name": "可见回复数据集",
+      "version": "visible-sections-wave16-v4",
+      "href": "../study/visible_sections_wave16.py"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "事实",
+      "title": "原验收标准下 CSV 修复实跑通过",
+      "text": "六份回执通过，逻辑 3.23 秒，比冻结普通 4.33 秒短。仍有一次探索工具回退。第一次留出的失败独立保留。",
+      "href": "../results/qwen-wave9-framing-validation/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "XML 四分支有收益，通用文件质量仍未达标",
+      "text": "封存确认普通 2/4、原生 1/4。原生 XML 2.025 对 2.775 逻辑秒，维护文件本应只改局部却被整写并丢 LF。两组在精确字节与索引题都失败。",
+      "href": "../results/qwen-wave9-confirm/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "三题原生与混合没有实际生成分支",
+      "text": "普通、原生、混合均 3/3，只有工具模式用了两次单一 Speak，工具 2/3。零分支里的时间波动不视为并行收益。",
+      "href": "../results/qwen-wave10-replies/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "已知标题的短回复并发通过",
+      "text": "两题三种续写路径均通过。投影原生均 0.075 逻辑秒，同模板串行为 0.37、0.495。标题由现成结构注入，不能视为自然发现收益。",
+      "href": "../results/qwen-wave11-reply-ready/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "回复根请求重复计算所有子任务",
+      "text": "开放配置 3/3，确实生成六分支，但声明前重复算了六个结果，根耗 228 tokens，普通整个回答 214。",
+      "href": "../results/qwen-wave12-reply-open/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "无改动位置不该废弃其他有效编辑",
+      "text": "维护题原来三个原生 edits 已完全正确。第四个空编辑触发了整轮回退，回退才整写四份并丢换行。识别原生空操作后，捕获轨迹通过原验收。",
+      "href": "../results/qwen-wave9-confirm/maintenance-noop-replay.json.gz"
+    },
+    {
+      "kind": "事实",
+      "title": "空操作修复实跑通过",
+      "text": "维护记录保持源文件末尾换行，逻辑 2.86 对 3.93 秒。此前确认全批失败仍保留。",
+      "href": "../results/qwen-wave13-noop-validation/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "回复工具的元推理吃掉局部生成收益",
+      "text": "Handover 四分支稍快。Packing 的根反复推测工具是否会直接生成正文，耗 1013 tokens，六叶只各用 12–13。",
+      "href": "../results/qwen-wave13-reply-open/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "标题触发首轮漏掉两段",
+      "text": "首标题紧贴思考结束标记，带前导换行的 stop 未命中。第二段占位后父线结束，遗漏两节。修订只给恢复后的父线解释占位，叶子仍用普通提示。",
+      "href": "../results/qwen-wave14-heading-smoke/trials.jsonl"
+    },
+    {
+      "kind": "事实",
+      "title": "标题恢复后四处分叉，只有普通回退完成答案",
+      "text": "三叶在局部标题下仍试图回到首节，父线也重复首节。最终通过依赖普通回退，0.68 对 0.455 逻辑秒。标题结构不足以判断独立性。",
+      "href": "../results/qwen-wave14-heading-resume/trials.jsonl"
+    },
+    {
+      "kind": "事实",
+      "title": "三文件冒烟客观通过",
+      "text": "三条原生分支同一轮回填，无协议错误。普通 4.19、原生 1.88 逻辑秒，实际 28.03 对 33.63 秒。冒烟任务不计入十题正式确认。",
+      "href": "../results/qwen-wave15-smoke/trials.jsonl"
+    },
+    {
+      "kind": "事实",
+      "title": "短文件确认达到预登记门槛",
+      "text": "普通 8/10、原生 9/10，未丢普通通过。四道独立多文件题逻辑中位提速 1.22×；整体实际时间中位由 20.19 升至 38.10 秒。请求从 48 增到 109，峰值上下文接近。",
+      "href": "../results/qwen-wave15-file-confirm/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "共同失败是文件末尾换行",
+      "text": "四份交接文本的字段都正确，普通 0/4、原生 1/4 有指定结尾 LF。原生三次只生成用于语法换行的一份 LF；普通 API 在工具参数阶段已缺 LF，无法确定发生在生成或解析。",
+      "href": "../results/qwen-wave15-file-confirm/handoff-notes.0.branch-native+rolling.json.gz"
+    },
+    {
+      "kind": "事实",
+      "title": "回复原生确实分出三段，回填却破坏正文",
+      "text": "根在 join 后又写完整稿，两个叶子重新输出标题并进入后续章节，最后一叶重复占位，恢复父线又追加表格。工具分支未调用工具，花 1883 tokens 仍给出过短的三节。普通通过。",
+      "href": "../results/qwen-wave16-visible-smoke/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "回复工具三分支很快，但交付仍失败",
+      "text": "根明确知道工具直接交付后实际分三段，1.915 对 5.35 逻辑秒；标题掺入正文事实，两个叶过短。原生根改为首段即 join，只剩一个实际叶。",
+      "href": "../results/qwen-wave16-visible-scoped/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "模型主动放弃回复工具，Markdown 曾造成判分误报",
+      "text": "模型担心自动正文丢事实，直接写完整答复。复评消除强调符造成的误判，这条轨迹通过但仍是零分支、6.845 对 5.35 逻辑秒。保留原始判分。",
+      "href": "../results/qwen-wave16-visible-chat/reevaluation-visible-v2.json"
+    },
+    {
+      "kind": "事实",
+      "title": "串行计算可以先完成，再并行写段落",
+      "text": "工具根先选定同一辆车并算清三个关卡的输入输出，再分三段生成，客观通过。逻辑 4.195 对 10.15 秒，实际 22.32 对 34.69 秒。数据依赖没有被并行化，段体可以并行。",
+      "href": "../results/qwen-wave16-visible-dev/cart-transfer-chain-3.0.branch-tool+sections.json.gz"
+    },
+    {
+      "kind": "事实",
+      "title": "工具回复保住质量，速度随任务分化",
+      "text": "复评后工具与普通开发组同为 4/5。两道同过且真正分支的题里，交接计算提速，档案处置变慢。餐食工具稿同时称完成 34 与 30 份，严格不通过。",
+      "href": "../results/qwen-wave16-visible-dev/reevaluation-visible-v4.json"
+    },
+    {
+      "kind": "事实",
+      "title": "本地服务拒绝同请求多前缀",
+      "text": "两个真实分支前缀组成列表后，补全端点立即返回 HTTP 400，要求列表仅含一个提示。文件实耗时下一步优先减少父线重复请求。",
+      "href": "../results/qwen-wave17-batch-capability/two-prefixes.json.gz"
+    },
+    {
+      "kind": "事实",
+      "title": "留出步道任务质量匹配、逻辑时间 1.47×",
+      "text": "普通与工具均通过，三分支使逻辑 4.905 降到 3.330 秒。实际 13.65 升到 21.04 秒。另一个住宿题普通的行动措辞存在语义余地，不算严格配对提速。",
+      "href": "../results/qwen-wave16-visible-holdout/reevaluation-visible-v4.json"
+    },
+    {
+      "kind": "事实",
+      "title": "文件变更同检查点，单次连续补全实际最快",
+      "text": "三种产物都过。普通补全 6.38 秒，原生逐处分支 21.21 秒，一次计划后并发 19.56 秒。逐处分支逻辑仍最短 1.17 秒。",
+      "href": "../results/qwen-wave17-file-stage/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "逻辑收益经得住普通补全对照",
+      "text": "四个独立文件任务两种补全都过。原生逐处分支逻辑中位提速 1.436×，真实耗时三题变慢、一题显示精度内相当。",
+      "href": "../results/qwen-wave17-serial-control/matched-transport.md"
+    },
+    {
+      "kind": "事实",
+      "title": "八道公开推理题开放运行零分支",
+      "text": "复评后普通 6/8、工具配置 7/8，两组完整通过均 1/2。两道组合的工具配置逻辑时间均变长，根没有调用段落工具。",
+      "href": "../results/qwen-wave18-benchmark-replies/reevaluation-bbh-v2.json"
+    },
+    {
+      "kind": "事实",
+      "title": "已知独立标题的公开推理题 8/8",
+      "text": "每组四个段体独立推理，简题同质量逻辑 2.225 降到 1.185 秒。难题普通错两项，已知分支全对。这个实验外供标题，未计发现成本。",
+      "href": "../results/qwen-wave18-benchmark-ready/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "选路器可以触发四分支，但首次未达到验收条件",
+      "text": "难题实际分四段且仍错两项。简题选路时开始把答案写进共享字段，耗尽 256 token 后走顺序回退。下一版选路只允许标题，需共享计算的任务走普通。",
+      "href": "../results/qwen-wave19-route-smoke/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "标题选路实跑有收益，也暴露依赖误判",
+      "text": "简题 109 token 选路、四分支全对，逻辑 2.225 降到 1.485 秒。单段走普通但多付 144 tokens；依赖链虽通过，三个叶都重复计算全链。",
+      "href": "../results/qwen-wave19-route-controls/summary.md"
+    },
+    {
+      "kind": "决定",
+      "title": "文件和已就绪段体保留为可选能力",
+      "text": "普通配置继续作为默认。已知独立位置可用分支缩短逻辑关键路径。开放选路保留实验状态；实际端点耗时和输出精确字节均独立验收。",
+      "href": "../study/WAVEFRONT.md"
+    },
+    {
+      "kind": "事实",
+      "title": "千问端点池已启用",
+      "text": "默认在本地与远端之间按在途请求数调度，同负载优先远端。实测远端模型探测超时，请求回退到本地成功。历史对照仍保留单端点口径。",
+      "href": "../study/SSOT.md"
+    },
+    {
+      "kind": "事实",
+      "title": "复测确认分支上下文继承",
+      "text": "文件工具分支三处补全均带完整主线推理，只看到自己的原生调用前缀，三个原调用 ID 都保留。回复选路三叶也收到主线推理；主线把两辆车的数值混在一起，产物未通过。",
+      "href": "../results/qwen-wave20-context-files/trials.jsonl"
+    },
+    {
+      "kind": "事实",
+      "title": "新旧实验分开保存",
+      "text": "复跑覆盖 34 个历史千问批次中的 99 个可能受影响条件。普通对照和无需继承主线推理的控制继续复用。",
+      "href": "../results/qwen-context-reruns/manifest.json"
+    },
+    {
+      "kind": "事实",
+      "title": "首批十题文件已复跑",
+      "text": "新版原生 7/10。两个此前通过的任务这次漏了要求的末尾换行，原本共同失败的交接便笺也仍缺换行。剩余批次继续运行。",
+      "href": "../results/qwen-context-reruns/qwen-wave15-file-confirm/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "四份交接文本在 JSON 续写中保留末尾换行",
+      "text": "仅改工具 schema 时四叶仍输出普通文本。显式从 JSON 字符串内部续写后四份均通过，完成一次回填。",
+      "href": "../results/qwen-wave21-codec-prefill/trials.jsonl"
+    },
+    {
+      "kind": "事实",
+      "title": "编码对照保住全部普通通过，新增三题通过",
+      "text": "两组总计普通 9/14、原生逐处分支 10/14、编码分支 12/14。新增字节保真收益，但跨文件发布与反复核对仍有限制。",
+      "href": "../results/qwen-wave21-codec-paired/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "独立留出复评后普通 7/8、原生 5/8、编码 8/8",
+      "text": "编码保住普通通过并恢复共享区域文件，七个同过配对的逻辑速度中位仅为普通的 0.85×。按题面复评 Python 文档字符串与 JSON 格式，无推理重跑。",
+      "href": "../results/qwen-wave22-codec-holdout/reevaluation-file-v2.json"
+    },
+    {
+      "kind": "事实",
+      "title": "单轮声明降低编码分支成本",
+      "text": "开发组普通 6/8，两种编码分支均 8/8。工具编码在两个多文件任务上缩短逻辑时间，成本比原生编码低约 38%，全配对逻辑中位 0.99×。",
+      "href": "../results/qwen-wave23-deferred-codec/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "独立留出原生编码质量达标，工具编码速度不足",
+      "text": "按题面复评后普通 6/8、两种编码 8/8。原生编码同过逻辑中位 1.24×，三个多文件提速。工具编码 0.79×，只有一个多文件提速。",
+      "href": "../results/qwen-wave24-deferred-holdout/reevaluation-file-v2.json"
+    },
+    {
+      "kind": "事实",
+      "title": "仅改 schema 的普通补全未生成 JSON",
+      "text": "四个正文仍是原生纯文本。加串行等待的同前缀对照，隔离调度，而不是重新比较两套编码。",
+      "href": "../results/qwen-wave25-serial-codec-smoke/trials.jsonl"
+    },
+    {
+      "kind": "事实",
+      "title": "两道文件题确认实际逻辑收益需要重叠",
+      "text": "同前缀串行和并发均 8/8，普通 6/8。按各自实际轨迹计时，并发三道多文件题获胜；其中交接和库存题的同轨迹串行生成工作均超过普通。",
+      "href": "../results/qwen-wave25-schedule-control/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "短推理直接完成更快",
+      "text": "明确字段后普通 7/8，工具 4/8，已知独立范围 6/8。已知范围四题均有四分支，三个同过配对都更慢。",
+      "href": "../results/qwen-wave26-reasoning-holdout-v2/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "较重推理复评后两侧同为 15/16、3/4",
+      "text": "完整重写的同过逻辑速度中位 0.92×。一个分支的推导与结论矛盾，错误进入最后统计。",
+      "href": "../results/qwen-wave27-reasoning-synthesis/reevaluation-bbh-v2.json"
+    },
+    {
+      "kind": "事实",
+      "title": "段体合成减少重写，但需要确定性范围校验",
+      "text": "开发题中一叶先写了兄弟段落，再正确写出本段。仅按声明标题截取的离线重放全过；真实留出单独验证。",
+      "href": "../results/qwen-wave28-compose-development/scoped-offline-replay.json"
+    },
+    {
+      "kind": "事实",
+      "title": "段体已答对，重复统计使一题未过",
+      "text": "原留出段体 16/16 子答案、3/4 整组。把尾部字段排除出子段后定点实跑通过；原全量成本结论保留。",
+      "href": "../results/qwen-wave29-compose-sealed/summary.md"
+    },
+    {
+      "kind": "事实",
+      "title": "较重推理复证仍有质量损失",
+      "text": "段体合成三个同过配对逻辑中位 1.43×，但整体 3/4 对普通 4/4，且普通估算成本更低。保留普通默认。",
+      "href": "../results/qwen-wave30-tail-replication/summary.md"
+    },
+    {
+      "kind": "决定",
+      "title": "按已验证的前沿使用原生无损文件分支",
+      "text": "独立多文件的逻辑收益成立；复现、归因、成本及各分支模式的限制以 SSOT 为准。",
+      "href": "../study/SSOT.md"
+    }
+  ],
+  "next": "依据已验证条件使用文件分支。远端恢复后可单独测双端吞吐；开放选路和推理合成需有新机制才开展新一轮。"
+}
